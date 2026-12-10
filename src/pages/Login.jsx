@@ -62,7 +62,7 @@ export default function Login() {
               Members Login
             </h1>
             <p className="font-telugu text-sky-700 text-sm">
-              మదనూరు గ్రామం — Our Village, Our Pride
+              మడనూరు గ్రామం — Our Village, Our Pride
             </p>
           </div>
 

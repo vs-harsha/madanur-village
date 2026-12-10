@@ -29,7 +29,7 @@ export default function Footer() {
             <div className="flex items-center mb-3">
               <span className="font-display font-bold text-slate-900 text-xl">Madanur</span>
             </div>
-            <p className="font-telugu text-sky-700 text-sm mb-1">మదనూరు గ్రామం</p>
+            <p className="font-telugu text-sky-700 text-sm mb-1">మడనూరు గ్రామం</p>
             <p className="font-body text-slate-500 text-xs">Prakasam District • Andhra Pradesh</p>
           </div>
 
