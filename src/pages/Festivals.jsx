@@ -38,7 +38,7 @@ export default function Festivals() {
   }));
 
   return (
-    <div className="min-h-screen bg-earth-50 text-gray-900">
+    <div className="min-h-screen text-slate-900">
       <Navbar />
 
       {/* Hero */}
@@ -48,38 +48,42 @@ export default function Festivals() {
           backgroundImage: `url('${festivalsHeroImage}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          backgroundColor: "#3d1f08",
+          backgroundColor: "#0c2942",
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-transparent" />
         <div className="relative max-w-6xl mx-auto px-6 pb-10 w-full">
-          <p className="font-body text-amber-300 text-xs uppercase tracking-[0.3em] mb-2">{T.festivals_badge}</p>
+          <p className="font-body text-sky-200 text-xs uppercase tracking-[0.3em] mb-2">{T.festivals_badge}</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-white">{T.festivals_hero_title}</h1>
         </div>
       </section>
 
       {/* Intro */}
-      <section className="py-12 px-6 bg-white">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="font-body text-earth-500 text-xs uppercase tracking-[0.25em] mb-3">{T.festivals_label}</p>
-          <p className="font-body text-gray-600 text-base leading-relaxed">{T.festivals_intro}</p>
+      <section className="py-12 px-6">
+        <div className="max-w-3xl mx-auto text-center glass-panel rounded-3xl p-8">
+          <p className="font-body text-sky-600 text-xs uppercase tracking-[0.25em] mb-3">{T.festivals_label}</p>
+          <p className="font-body text-slate-600 text-base leading-relaxed">{T.festivals_intro}</p>
         </div>
       </section>
 
       {/* Festival cards */}
-      <section className="py-16 px-6">
+      <section className="py-12 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FESTIVALS.map(({ emoji, name, month, desc, highlight }) => (
-              <div key={name} className="group bg-white border border-gray-200 hover:border-earth-300 rounded-2xl p-7 transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-                <div className="text-4xl mb-4">{emoji}</div>
-                <h3 className="font-display text-xl font-bold text-gray-900 mb-1">{name}</h3>
-                <p className="font-body text-earth-500 text-xs uppercase tracking-widest mb-4">{month}</p>
-                <div className="w-10 h-0.5 bg-earth-500 mb-4" />
-                <p className="font-body text-gray-600 text-sm leading-relaxed mb-4">{desc}</p>
-                <div className="inline-flex items-center gap-2 bg-earth-50 border border-earth-200 rounded-full px-3 py-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-earth-500" />
-                  <span className="font-body text-earth-600 text-xs">{highlight}</span>
+            {FESTIVALS.map(({ emoji, name, month, desc, highlight }, i) => (
+              <div
+                key={name}
+                className="group glass-card rounded-2xl p-7 opacity-0 animate-fade-up"
+                style={{ animationDelay: `${i * 90}ms` }}
+              >
+                <div className="text-4xl mb-4 inline-block group-hover:scale-110 group-active:scale-110 transition-transform duration-300">{emoji}</div>
+                <h3 className="font-display text-xl font-bold text-slate-900 mb-1">{name}</h3>
+                <p className="font-body text-sky-600 text-xs uppercase tracking-widest mb-4">{month}</p>
+                <div className="w-10 h-0.5 bg-sky-500 mb-4 group-hover:w-16 group-active:w-16 transition-all duration-300" />
+                <p className="font-body text-slate-600 text-sm leading-relaxed mb-4">{desc}</p>
+                <div className="inline-flex items-center gap-2 glass-pill rounded-full px-3 py-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+                  <span className="font-body text-sky-700 text-xs">{highlight}</span>
                 </div>
               </div>
             ))}

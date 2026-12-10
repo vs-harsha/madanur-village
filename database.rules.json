@@ -3,6 +3,34 @@
     "news": {
       ".read": true,
       ".write": "auth != null && auth.token.email === 'harshareddy7995133566@gmail.com'"
+    },
+    "feedbacks": {
+      ".read": true,
+      ".write": "newData.exists() || (auth != null && auth.token.email === 'harshareddy7995133566@gmail.com')"
+    },
+    "businesses": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'harshareddy7995133566@gmail.com'"
+    },
+    "templePhotos": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'harshareddy7995133566@gmail.com'"
+    },
+    "spots": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'harshareddy7995133566@gmail.com'"
+    },
+    "gallery": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'harshareddy7995133566@gmail.com'"
+    },
+    "templeInfo": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'harshareddy7995133566@gmail.com'"
+    },
+    "siteLinks": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'harshareddy7995133566@gmail.com'"
     }
   }
 }

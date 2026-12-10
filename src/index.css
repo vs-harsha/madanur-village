@@ -5,16 +5,24 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    @apply bg-earth-50 text-earth-900 antialiased;
+    @apply text-slate-900 antialiased min-h-screen;
+    background-color: #f8fbff;
+    background-image:
+      radial-gradient(at 15% 15%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
+      radial-gradient(at 85% 25%, rgba(99, 102, 241, 0.10) 0px, transparent 50%),
+      radial-gradient(at 50% 80%, rgba(56, 189, 248, 0.12) 0px, transparent 55%),
+      linear-gradient(180deg, #ffffff 0%, #f0f7ff 50%, #ffffff 100%);
+    background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    @apply bg-earth-500/20 text-earth-900;
+    @apply bg-sky-500/20 text-slate-900;
   }
 
   /* Custom scrollbar */
@@ -23,13 +31,39 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    @apply bg-earth-100;
+    @apply bg-slate-100;
   }
   ::-webkit-scrollbar-thumb {
-    @apply bg-earth-300 rounded-full;
+    @apply bg-sky-300/70 rounded-full;
   }
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-earth-400;
+    @apply bg-sky-400;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/75 backdrop-blur-xl border border-white/90 shadow-[0_8px_32px_rgba(14,165,233,0.10)];
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/90 hover:bg-white/90 hover:border-sky-300/70 shadow-[0_8px_28px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_38px_rgba(14,165,233,0.18)] hover:-translate-y-1.5 active:scale-[0.98] active:bg-white/95 active:border-sky-400/80 active:shadow-[0_6px_24px_rgba(14,165,233,0.22)] transition-all duration-300 ease-out select-none sm:select-auto;
+  }
+
+  .glass-touch {
+    @apply transition-all duration-200 ease-out hover:scale-[1.02] active:scale-95;
+  }
+
+  .glass-nav {
+    @apply bg-white/75 backdrop-blur-xl border-b border-slate-200/70 shadow-sm;
+  }
+
+  .glass-pill {
+    @apply bg-white/75 backdrop-blur-md border border-sky-200/80 shadow-sm;
+  }
+
+  .glass-input {
+    @apply bg-white/80 backdrop-blur-md border border-slate-200 focus:border-sky-500 text-slate-900 placeholder-slate-400 outline-none transition-all;
   }
 }
 
@@ -45,4 +79,26 @@
   .delay-300 { animation-delay: 300ms; }
   .delay-400 { animation-delay: 400ms; }
   .delay-500 { animation-delay: 500ms; }
+
+  @keyframes flowerFall {
+    0% {
+      transform: translate3d(0, -10vh, 0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.95;
+    }
+    50% {
+      transform: translate3d(var(--sway, 24px), 50vh, 0) rotate(180deg);
+      opacity: 0.9;
+    }
+    100% {
+      transform: translate3d(calc(var(--sway, 24px) * -0.6), 108vh, 0) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  .animate-flower-fall {
+    animation: flowerFall var(--fall-duration, 4.5s) cubic-bezier(0.37, 0, 0.63, 1) forwards;
+  }
 }

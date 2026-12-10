@@ -62,19 +62,19 @@ export default function Feedback() {
   };
 
   return (
-    <div className="min-h-screen bg-earth-50">
+    <div className="min-h-screen text-slate-900">
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-28 pb-14 bg-gradient-to-b from-amber-50 to-earth-50">
+      <section className="pt-28 pb-12">
         <div className="max-w-2xl mx-auto px-6 text-center">
-          <span className="inline-block bg-earth-100 text-earth-700 font-body text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+          <span className="inline-block glass-pill text-sky-700 font-body text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
             {T.feedback_badge}
           </span>
-          <h1 className="font-display text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h1 className="font-display text-4xl md:text-5xl font-bold text-slate-900 mb-4">
             {T.feedback_title}
           </h1>
-          <p className="font-body text-gray-500 text-base leading-relaxed">
+          <p className="font-body text-slate-600 text-base leading-relaxed">
             {T.feedback_sub}
           </p>
         </div>
@@ -83,10 +83,10 @@ export default function Feedback() {
       {/* Form */}
       <section className="pb-24">
         <div className="max-w-xl mx-auto px-6">
-          <div className="bg-white border border-earth-200 rounded-2xl shadow-sm p-8">
+          <div className="glass-panel rounded-3xl p-8">
 
             {success && (
-              <div className="bg-green-50 border border-green-200 text-green-700 text-sm font-body px-4 py-3 rounded-xl mb-6 flex items-center gap-2">
+              <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-body px-4 py-3 rounded-xl mb-6 flex items-center gap-2">
                 ✅ {T.feedback_success}
               </div>
             )}
@@ -99,7 +99,7 @@ export default function Feedback() {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Name */}
               <div>
-                <label className="block font-body text-gray-600 text-xs uppercase tracking-widest mb-2">
+                <label className="block font-body text-slate-600 text-xs uppercase tracking-widest mb-2">
                   {T.feedback_name_label}
                 </label>
                 <input
@@ -108,13 +108,13 @@ export default function Feedback() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder={T.feedback_name_placeholder}
                   maxLength={80}
-                  className="w-full border border-earth-200 focus:border-earth-500 bg-earth-50 text-gray-800 placeholder-gray-400 rounded-xl px-4 py-3 font-body text-sm outline-none transition-all"
+                  className="w-full glass-input rounded-xl px-4 py-3 font-body text-sm"
                 />
               </div>
 
               {/* Rating */}
               <div>
-                <label className="block font-body text-gray-600 text-xs uppercase tracking-widest mb-2">
+                <label className="block font-body text-slate-600 text-xs uppercase tracking-widest mb-2">
                   {T.feedback_rating_label}
                 </label>
                 <StarRating value={rating} onChange={setRating} />
@@ -122,7 +122,7 @@ export default function Feedback() {
 
               {/* Message */}
               <div>
-                <label className="block font-body text-gray-600 text-xs uppercase tracking-widest mb-2">
+                <label className="block font-body text-slate-600 text-xs uppercase tracking-widest mb-2">
                   {T.feedback_msg_label}
                 </label>
                 <textarea
@@ -131,15 +131,15 @@ export default function Feedback() {
                   placeholder={T.feedback_msg_placeholder}
                   rows={5}
                   maxLength={600}
-                  className="w-full border border-earth-200 focus:border-earth-500 bg-earth-50 text-gray-800 placeholder-gray-400 rounded-xl px-4 py-3 font-body text-sm outline-none transition-all resize-none"
+                  className="w-full glass-input rounded-xl px-4 py-3 font-body text-sm resize-none"
                 />
-                <p className="text-right text-gray-400 text-xs mt-1">{message.length}/600</p>
+                <p className="text-right text-slate-400 text-xs mt-1">{message.length}/600</p>
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-gradient-to-r from-earth-600 to-earth-500 hover:from-earth-500 hover:to-earth-400 text-white font-body font-semibold py-3.5 rounded-xl transition-all duration-300 hover:shadow-lg disabled:opacity-60 text-sm tracking-wide"
+                className="w-full bg-sky-600/90 hover:bg-sky-500 backdrop-blur-md border border-sky-400/50 text-white font-body font-semibold py-3.5 rounded-xl transition-all duration-300 shadow-sm hover:shadow-md disabled:opacity-60 text-sm tracking-wide"
               >
                 {submitting ? (
                   <span className="flex items-center justify-center gap-2">

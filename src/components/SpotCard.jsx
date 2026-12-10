@@ -6,7 +6,7 @@ export default function SpotCard({ id, emoji, title, description, image, delay =
 
   return (
     <div
-      className="group relative overflow-hidden rounded-2xl bg-earth-900/60 backdrop-blur-sm border border-earth-700/40 hover:border-earth-500/60 transition-all duration-500 hover:shadow-2xl hover:shadow-earth-900/50 hover:-translate-y-2"
+      className="group relative overflow-hidden rounded-2xl glass-card hover:-translate-y-2"
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Image */}

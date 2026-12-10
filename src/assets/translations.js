@@ -13,7 +13,7 @@ export const t = {
     nav_history:    "History",
     nav_festivals:  "Festivals",
     nav_businesses: "Businesses",
-    nav_admin:      "Admin Login",
+    nav_admin:      "Member Login",
     nav_logout:     "Logout",
     nav_admin_link: "⚡ Admin",
 
@@ -165,7 +165,7 @@ export const t = {
     nav_history:    "చరిత్ర",
     nav_festivals:  "పండుగలు",
     nav_businesses: "వ్యాపారాలు",
-    nav_admin:      "అడ్మిన్ లాగిన్",
+    nav_admin:      "సభ్యుల లాగిన్",
     nav_logout:     "లాగ్అవుట్",
     nav_admin_link: "⚡ అడ్మిన్",
 

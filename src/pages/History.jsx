@@ -37,7 +37,7 @@ export default function History() {
   }));
 
   return (
-    <div className="min-h-screen bg-earth-50 text-gray-900">
+    <div className="min-h-screen text-slate-900">
       <Navbar />
 
       {/* Hero */}
@@ -47,52 +47,56 @@ export default function History() {
           backgroundImage: `url('${historyHeroImage}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          backgroundColor: "#1e2d3a",
+          backgroundColor: "#0c2942",
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/35 to-transparent" />
         <div className="relative max-w-6xl mx-auto px-6 pb-10 w-full">
-          <p className="font-body text-amber-300 text-xs uppercase tracking-[0.3em] mb-2">{T.history_badge}</p>
+          <p className="font-body text-sky-200 text-xs uppercase tracking-[0.3em] mb-2">{T.history_badge}</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-white">{T.history_hero_title}</h1>
         </div>
       </section>
 
       {/* Intro */}
-      <section className="py-14 px-6 bg-white border-b border-gray-100">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="font-body text-earth-500 text-xs uppercase tracking-[0.25em] mb-3">{T.history_label}</p>
-          <h2 className="font-display text-3xl font-bold text-gray-900 mb-4">{T.history_title}</h2>
-          <div className="w-12 h-0.5 bg-earth-500 mx-auto mb-5" />
-          <p className="font-body text-gray-600 text-base leading-relaxed">{T.history_body}</p>
+      <section className="py-12 px-6">
+        <div className="max-w-3xl mx-auto text-center glass-panel rounded-3xl p-8">
+          <p className="font-body text-sky-600 text-xs uppercase tracking-[0.25em] mb-3">{T.history_label}</p>
+          <h2 className="font-display text-3xl font-bold text-slate-900 mb-4">{T.history_title}</h2>
+          <div className="w-12 h-0.5 bg-sky-500 mx-auto mb-5" />
+          <p className="font-body text-slate-600 text-base leading-relaxed">{T.history_body}</p>
         </div>
       </section>
 
       {/* Timeline */}
-      <section className="py-16 px-6 bg-earth-50">
+      <section className="py-12 px-6">
         <div className="max-w-3xl mx-auto">
           <div className="relative">
             {/* Vertical line */}
-            <div className="absolute left-8 top-0 bottom-0 w-px bg-earth-200 hidden sm:block" />
+            <div className="absolute left-8 top-0 bottom-0 w-px bg-sky-200 hidden sm:block" />
 
             <div className="space-y-10">
               {TIMELINE.map(({ era, period, icon, heading, body }, i) => (
-                <div key={i} className="flex gap-6 sm:gap-8 items-start group">
+                <div
+                  key={i}
+                  className="flex gap-6 sm:gap-8 items-start group opacity-0 animate-slide-in"
+                  style={{ animationDelay: `${i * 140}ms` }}
+                >
                   {/* Icon bubble */}
-                  <div className="relative flex-shrink-0 w-16 h-16 rounded-full bg-white border-2 border-earth-300 flex items-center justify-center shadow-sm group-hover:border-earth-500 transition-colors z-10">
-                    <span className="text-2xl">{icon}</span>
+                  <div className="relative flex-shrink-0 w-16 h-16 rounded-full glass-panel flex items-center justify-center group-hover:border-sky-400 group-hover:scale-110 group-hover:shadow-[0_0_24px_rgba(14,165,233,0.28)] group-active:border-sky-400 group-active:scale-110 group-active:shadow-[0_0_24px_rgba(14,165,233,0.28)] transition-all duration-300 z-10">
+                    <span className="text-2xl group-hover:scale-110 group-active:scale-110 transition-transform duration-300">{icon}</span>
                   </div>
 
                   {/* Content */}
-                  <div className="flex-1 bg-white border border-gray-200 hover:border-earth-300 rounded-2xl p-6 transition-all duration-300 hover:shadow-md">
+                  <div className="flex-1 glass-card rounded-2xl p-6">
                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="font-body text-xs font-semibold text-earth-600 bg-earth-50 border border-earth-200 px-2.5 py-0.5 rounded-full">
+                      <span className="font-body text-xs font-semibold text-sky-700 glass-pill px-2.5 py-0.5 rounded-full">
                         {era}
                       </span>
-                      <span className="font-body text-xs text-gray-400">{period}</span>
+                      <span className="font-body text-xs text-slate-400">{period}</span>
                     </div>
-                    <h3 className="font-display text-xl font-bold text-gray-900 mt-2 mb-3">{heading}</h3>
-                    <div className="w-8 h-0.5 bg-earth-500 mb-3" />
-                    <p className="font-body text-gray-600 text-sm leading-relaxed">{body}</p>
+                    <h3 className="font-display text-xl font-bold text-slate-900 mt-2 mb-3">{heading}</h3>
+                    <div className="w-8 h-0.5 bg-sky-500 mb-3 group-hover:w-16 group-active:w-16 transition-all duration-300" />
+                    <p className="font-body text-slate-600 text-sm leading-relaxed">{body}</p>
                   </div>
                 </div>
               ))}
@@ -102,14 +106,14 @@ export default function History() {
       </section>
 
       {/* Quote */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-2xl mx-auto text-center">
+      <section className="py-16 px-6">
+        <div className="max-w-2xl mx-auto text-center glass-panel rounded-3xl p-10">
           <div className="text-5xl mb-5">📖</div>
-          <blockquote className="font-display text-xl sm:text-2xl text-gray-700 italic leading-relaxed mb-4">
+          <blockquote className="font-display text-xl sm:text-2xl text-slate-700 italic leading-relaxed mb-4">
             {T.history_quote}
           </blockquote>
-          <p className="font-telugu text-earth-500 text-base">{T.history_telugu}</p>
-          <p className="font-body text-gray-400 text-sm mt-1">{T.history_translation}</p>
+          <p className="font-telugu text-sky-600 text-base">{T.history_telugu}</p>
+          <p className="font-body text-slate-500 text-sm mt-1">{T.history_translation}</p>
         </div>
       </section>
 

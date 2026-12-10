@@ -25,11 +25,13 @@ export default function Signup() {
       navigate("/");
     } catch (err) {
       const messages = {
-        "auth/email-already-in-use": "An account with this email already exists.",
-        "auth/invalid-email":         "Please enter a valid email address.",
-        "auth/weak-password":         "Password is too weak.",
+        "auth/email-already-in-use":   "An account with this email already exists.",
+        "auth/invalid-email":          "Please enter a valid email address.",
+        "auth/weak-password":          "Password is too weak.",
+        "auth/operation-not-allowed":  "Email/Password sign-in is not enabled in Firebase Console.",
+        "auth/network-request-failed": "Network error — check your internet connection.",
       };
-      setError(messages[err.code] || "Sign up failed. Please try again.");
+      setError(messages[err.code] || `Sign up failed (${err.code || err.message}).`);
     }
     setLoading(false);
   };

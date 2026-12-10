@@ -2,10 +2,10 @@
 import { useAuth } from "../context/AuthContext";
 
 const CATEGORY_COLORS = {
-  General:      "bg-earth-700/60 text-earth-300",
-  Event:        "bg-amber-800/60 text-amber-300",
-  Announcement: "bg-clay-400/20 text-clay-300",
-  Agriculture:  "bg-green-900/60 text-green-300",
+  General:      "bg-sky-100/80 text-sky-800 border border-sky-200",
+  Event:        "bg-amber-100/80 text-amber-800 border border-amber-200",
+  Announcement: "bg-indigo-100/80 text-indigo-800 border border-indigo-200",
+  Agriculture:  "bg-emerald-100/80 text-emerald-800 border border-emerald-200",
 };
 
 export default function NewsCard({ item, onDelete }) {
@@ -21,7 +21,7 @@ export default function NewsCard({ item, onDelete }) {
   const colorClass = CATEGORY_COLORS[item.category] || CATEGORY_COLORS.General;
 
   return (
-    <div className="group relative bg-earth-900/50 border border-earth-700/40 rounded-xl p-6 hover:border-earth-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-earth-900/40 animate-fade-up">
+    <div className="group relative glass-card rounded-2xl p-6 animate-fade-up">
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
           {/* Category badge */}
@@ -30,17 +30,17 @@ export default function NewsCard({ item, onDelete }) {
           </span>
 
           {/* Title */}
-          <h4 className="font-display text-earth-100 font-semibold text-lg mb-2 leading-snug">
+          <h4 className="font-display font-semibold text-lg mb-2 leading-snug text-slate-900">
             {item.title}
           </h4>
 
           {/* Body */}
-          <p className="font-body text-earth-400 text-sm leading-relaxed mb-4">
+          <p className="font-body text-sm leading-relaxed mb-4 text-slate-600">
             {item.body}
           </p>
 
           {/* Timestamp */}
-          <p className="font-body text-earth-600 text-xs">
+          <p className="font-body text-xs text-slate-400">
             📅 {formatDate(item.createdAt)}
           </p>
         </div>

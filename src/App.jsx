@@ -4,8 +4,10 @@ import { AuthProvider } from "./context/AuthContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import ProtectedRoute   from "./components/ProtectedRoute";
 import ScrollToTop      from "./components/ScrollToTop";
+import FlowerShower     from "./components/FlowerShower";
 
 import Login      from "./pages/Login";
+import AdminLogin from "./pages/AdminLogin";
 import Signup     from "./pages/Signup";
 import Home       from "./pages/Home";
 import Admin      from "./pages/Admin";
@@ -20,11 +22,13 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <FlowerShower />
       <LanguageProvider>
         <AuthProvider>
         <Routes>
-          <Route path="/login"      element={<Login />}      />
-          <Route path="/signup"     element={<Signup />}     />
+          <Route path="/login"       element={<Login />}      />
+          <Route path="/admin-login" element={<AdminLogin />} />
+          <Route path="/signup"      element={<Signup />}     />
           <Route path="/"           element={<Home />}       />
           <Route path="/temple"     element={<Temple />}     />
           <Route path="/spots"      element={<Spots />}      />
